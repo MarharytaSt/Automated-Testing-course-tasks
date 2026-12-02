@@ -16,10 +16,19 @@
     "$$": "readonly"
   },
   "rules": {
-    "max-len": ["error", {
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": true
+      }
+    ],
+    "max-len": [
+      "error",
+      {
         "code": 100,
         "ignoreComments": true
-      }],
+      }
+    ],
     "class-methods-use-this": "off",
     "arrow-parens": "off",
     "prefer-arrow-callback": "off",
