@@ -1,47 +1,38 @@
+const contactUsPage = require('../pages/contact-us.page');
+const loginPortalPage = require('../pages/login-portal.page');
+const clickButtonsPage = require('../pages/click-buttons.page');
 
 describe('WebDriver University', () => {
-    it('should open the Contact Us page', async () => {
-        await browser.url('/Contact-Us/contactus.html');
+  it('should open the Contact Us page', async () => {
+    await contactUsPage.open();
 
-        const title = await browser.getTitle();
+    const title = await browser.getTitle();
 
-        console.log('Page title:', title);
+    expect(title).toContain('Contact Us');
+  });
 
-        expect(title).toContain('Contact Us');
-    });
+  it('should display the contact form', async () => {
+    await contactUsPage.open();
 
-    it('should display the contact form', async () => {
-        await browser.url('/Contact-Us/contactus.html');
+    await expect(contactUsPage.firstNameField).toBeDisplayed();
+  });
 
-        const firstName = await $('[name="first_name"]');
+  it('should display the email field', async () => {
+    await contactUsPage.open();
 
-        await expect(firstName).toBeDisplayed();
-    });
+    await expect(contactUsPage.emailField).toExist();
+  });
 
-    it('should display the email field', async () => {
-        await browser.url('/Contact-Us/contactus.html');
+  it('should display the login form', async () => {
+    await loginPortalPage.open();
 
-        const email = await $('//*[@name="email"]');
+    await expect(loginPortalPage.usernameField).toBeDisplayed();
+  });
 
-        await expect(email).toExist();
-    });
+  it('should display the first button', async () => {
+    await clickButtonsPage.open();
 
-    it('should display the login form', async () => {
-        await browser.url('/Login-Portal/index.html');
-
-        const username = await $('//*[@placeholder="Username"]');
-
-        await expect(username).toBeDisplayed();
-    });
-
-    it('should display the first button', async () => {
-        await browser.url('/Click-Buttons/index.html');
-
-        const button = await $('#button1');
-
-        await expect(button).toHaveAttribute('id', 'button1');
-    });
+    await expect(clickButtonsPage.firstButton)
+      .toHaveAttribute('id', 'button1');
+  });
 });
-
-
-
